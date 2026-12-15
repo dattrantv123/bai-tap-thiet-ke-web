@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy tính - Giai đoạn 2</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .calculator {
+            background-color: white;
+            width: 320px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Màn hình hiển thị */
+        .display {
+            width: 100%;
+            height: 70px;
+            background-color: #e9f5ff;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 15px;
+            font-size: 30px;
+            font-weight: bold;
+            color: #007bff;
+            overflow: hidden;
+        }
+
+        /* Khu vực các nút */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 55px;
+            border: none;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #e9ecef;
+            color: #333;
+        }
+
+        button:hover {
+            background-color: #d6dbe0;
+        }
+
+        /* Nút phép toán */
+        .operator {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .operator:hover {
+            background-color: #0056b3;
+        }
+
+        /* Nút xóa */
+        .clear {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .clear:hover {
+            background-color: #b52a37;
+        }
+
+        /* Nút bằng */
+        .equal {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .equal:hover {
+            background-color: #1e7e34;
+        }
+
+        /* Nút số 0 rộng hơn */
+        .zero {
+            grid-column: span 2;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>MÁY TÍNH</h2>
+
+        <!-- Màn hình hiển thị -->
+        <div class="display" id="manHinh">0</div>
+
+        <!-- Các nút máy tính -->
+        <div class="buttons">
+
+            <button class="clear" id="btnC">C</button>
+            <button class="operator" >/</button>
+            <button class="operator" >*</button>
+            <button class="operator" >-</button>
+
+            <button class="numberBtn">7</button>
+            <button class="numberBtn">8</button>
+            <button class="numberBtn">9</button>
+            <button class="operator" >+</button>
+
+            <button class="numberBtn">4</button>
+            <button class="numberBtn">5</button>
+            <button class="numberBtn">6</button>
+            <button class="equal" id="btnBang">=</button>
+
+            <button class="numberBtn">1</button>
+            <button class="numberBtn">2</button>
+            <button class="numberBtn">3</button>
+
+            <button class="zero numberBtn">0</button>
+
+        </div>
+
+    </div>
+</body>
+</html>
+
+
+<script>
+
+    // ======================================
+    // KHAI BÁO CÁC BIẾN
+    // ======================================
+    const manHinh = document.getElementById("manHinh");
+
+    let soHienTai = "";
+    let soThuNhat = 0;
+    let soThuHai = 0;
+    let phepTinh = "";
+    let ketQua = 0;
+    let daTinhXong = false;
+
+    // ======================================
+    // BƯỚC 1: XỬ LÝ CÁC NÚT SỐ
+    // ======================================
+    const buttons = document.querySelectorAll(".numberBtn");
+    buttons.forEach(button => {
+        button.addEventListener("click", function () {
+    
+            // TODO: Mỗi khi bấm số thì add số được bấm vào cuối màn hình
+            // đồng thời cũng add số được bấm vào biến soHienTai
+            // nếu màn hình đang hiển thị là số 0 thì nhớ xóa số 0 trước khi add
+            
+            if (daTinhXong) {
+                soHienTai = "";
+                soThuNhat = 0;
+                soThuHai = 0;
+                phepTinh = "";
+                ketQua = 0;
+                daTinhXong = false;
+            }
+
+            const so = button.textContent.trim();
+
+            soHienTai += so;
+
+            if (phepTinh === "") {
+                manHinh.textContent = soHienTai;
+            }
+            else {
+                manHinh.textContent = `${soThuNhat} ${phepTinh} ${soHienTai}`
+            }
+
+        })
+    })
+
+
+    // ======================================
+    // BƯỚC 2: XỬ LÝ CÁC PHÉP TOÁN CỘNG TRỪ NHÂN CHIA
+    // ======================================
+    function tinhKetQua(a, b, op) {
+        if (op === "+") {return a + b;}
+        if (op === "-") {return a - b;}
+        if (op === "*") {return a * b;}
+        if (op === "/") {
+            if (b === 0) { return "Không thể chia cho 0";}
+            else {return a / b};
+        }
+        return b
+    }
+
+    const operators = document.querySelectorAll(".operator");
+    operators.forEach(operator => {
+        operator.addEventListener('click', function () {
+            
+            // TODO: Lưu soHienTai vào soThuNhat, reset soHienTai = ''
+            // TODO: Lưu phép tính vào biến tương ứng
+            // TODO: Thêm dấu tương ứng vào màn hình hiển thị
+            // TODO: Chuẩn bị cho số thứ hai
+
+            const dauMoi = operator.textContent.trim();
+
+            if (daTinhXong) {
+                if (typeof ketQua === "number") {
+                    soThuNhat = ketQua;
+                }
+                else {
+                    soThuNhat = 0;
+                }
+                soHienTai = "";
+                phepTinh = dauMoi;
+                daTinhXong = false;
+                manHinh.textContent = `${soThuNhat} ${phepTinh}`;
+                return;
+            }
+
+            if (phepTinh === "" && soHienTai === "") {
+                soThuNhat = 0;
+                phepTinh = dauMoi;
+                manHinh.textContent = `${soThuNhat} ${phepTinh}`;
+                return;
+            }
+            
+            if (phepTinh !== "" && soHienTai === "") {
+                phepTinh = dauMoi;
+                manHinh.textContent = `${soThuNhat} ${phepTinh}`;
+                return;
+            }
+
+            if (phepTinh !== "" && soHienTai !== "") {
+                soThuHai = Number(soHienTai);
+                const tam = tinhKetQua(soThuNhat, soThuHai, phepTinh);
+                if (typeof tam === "string") {
+                    manHinh.textContent = tam;
+                    soHienTai = "";
+                    phepTinh = "";
+                    daTinhXong = true;
+                    return;
+                }
+                soThuNhat = tam;
+                soHienTai = "";
+                phepTinh = dauMoi;
+                manHinh.textContent = `${soThuNhat} ${phepTinh}`;
+                return;
+            }
+
+            soThuNhat = Number(soHienTai);
+            soHienTai = "";
+            phepTinh = dauMoi;
+            manHinh.textContent = `${soThuNhat} ${phepTinh}`;
+        })
+    });
+
+
+    // ======================================
+    // BƯỚC 3: XỬ LÝ NÚT BẰNG
+    // ======================================
+
+    document.getElementById("btnBang").onclick = function() {
+
+        // TODO: Lưu soHienTai thành soThuHai
+        // TODO: Kiểm tra phép tính là cộng, trừ,
+        // nhân hay chia
+        // TODO: Thực hiện phép tính tương ứng
+        // TODO: Hiển thị kết quả lên màn hình
+        // TODO: Cập nhật lại soHienTai để có thể tiếp tục thực hiện phép tính
+        
+        if (phepTinh === "" || soHienTai === "") {
+
+            return;
+
+        }
+
+        soThuHai = Number(soHienTai);
+
+        const kq = tinhKetQua(soThuNhat, soThuHai, phepTinh);
+
+        ketQua = kq;
+
+        manHinh.textContent = kq;
+
+        if (typeof kq === "number") {
+
+            soHienTai = String(kq);
+
+        } 
+        else {
+
+            soHienTai = "";
+
+        }
+
+        phepTinh = "";
+        daTinhXong = true;
+    };
+
+
+    // ======================================
+    // BƯỚC 4: XỬ LÝ NÚT C
+    // ======================================
+    document.getElementById("btnC").onclick = function() {
+        // TODO: Đưa các biến về giá trị ban đầu
+        // TODO: Đưa màn hình về số 0
+        soHienTai = "";
+        soThuNhat = 0;
+        soThuHai = 0;
+        phepTinh = "";
+        ketQua = 0;
+        daTinhXong = false;
+        manHinh.textContent = "0";
+    };
+
+</script>

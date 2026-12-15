@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy tính cơ bản - Giai đoạn 1</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .calculator {
+            background-color: white;
+            width: 350px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e9f5ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result h3 {
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            font-size: 22px;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>MÁY TÍNH ĐƠN GIẢN</h2>
+
+        <div class="input-group">
+            <label>Số thứ nhất:</label>
+            <input type="number" id="so1" placeholder="Nhập số thứ nhất">
+        </div>
+
+        <div class="input-group">
+            <label>Số thứ hai:</label>
+            <input type="number" id="so2" placeholder="Nhập số thứ hai">
+        </div>
+
+        <div class="button-group">
+            <button id="btnCong">+</button>
+            <button id="btnTru">-</button>
+            <button id="btnNhan">*</button>
+            <button id="btnChia">/</button>
+        </div>
+
+        <div class="result">
+            <h3>Kết quả:</h3>
+            <p id="ketQua">Chưa có kết quả</p>
+        </div>
+
+    </div>
+
+    <script>
+        // XỬ LÝ PHÉP CỘNG
+        document.getElementById("btnCong").onclick = function() {
+
+            let a = Number(document.getElementById("so1").value);
+            let b = Number(document.getElementById("so2").value);
+
+            let ketQua = a + b;
+
+            document.getElementById("ketQua").innerHTML = ketQua;
+        };
+
+
+        // XỬ LÝ PHÉP TRỪ
+        document.getElementById("btnTru").onclick = function() {
+
+            let a = Number(document.getElementById("so1").value);
+            let b = Number(document.getElementById("so2").value);
+
+            let ketQua = a - b;
+
+            document.getElementById("ketQua").innerHTML = ketQua;
+        };
+
+
+        // XỬ LÝ PHÉP NHÂN
+        document.getElementById("btnNhan").onclick = function() {
+
+            let a = Number(document.getElementById("so1").value);
+            let b = Number(document.getElementById("so2").value);
+
+            let ketQua = a * b;
+
+            document.getElementById("ketQua").innerHTML = ketQua;
+        };
+
+
+        // XỬ LÝ PHÉP CHIA
+        document.getElementById("btnChia").onclick = function() {
+
+            let a = Number(document.getElementById("so1").value);
+            let b = Number(document.getElementById("so2").value);
+
+            if (b == 0) {
+                document.getElementById("ketQua").innerHTML =
+                    "Không thể chia cho 0";
+            }
+            else {
+                let ketQua = a / b;
+
+                document.getElementById("ketQua").innerHTML = ketQua;
+            }
+        };
+
+    </script>
+
+</body>
+</html>

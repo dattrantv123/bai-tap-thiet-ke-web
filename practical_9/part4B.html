@@ -1,0 +1,38 @@
+<button onclick="showToast()">Save changes</button>
+<div id="toast" class="toast hidden">Saved!</div>
+
+<style>
+.toast { position: fixed; right: 20px; bottom: 20px; padding: 12px 18px; background: #14532d; color: white; border-radius: 8px; }
+.hidden { display: none; }
+</style>
+
+<script>
+  // toast là một dạng gần giống như popup, nhưng đặc điểm là nó sẽ tự tắt
+  // sau một khoảng thời gian ngắn. (popup phải bấm nút đóng mới tắt)
+
+  // bí mật nằm ở một hàm thời gian khác của JS: setTimeout và clearTimeout
+  // (cách hoạt động khác giống với chu kỳ), tạm gọi là đồng hồ bấm giờ
+
+  // vậy thì cũng như chu kỳ, chúng ta tạo một biến để giữ phần đồng hồ
+  let toastTimer;
+
+  // function này được gọi khi chúng ta bấm vào nút Save changes
+  // dòng 1: reset đồng hồ bấm giờ
+  // dòng 2,3,4: lấy element của Toast, xóa lớp "hidden" để phần Toast hiện ra
+  // (giống như cách làm của Popup)
+  
+  // dòng 5: đặt một đồng hồ bấm giờ, với thời gian là 2500ms, khi hết quãng
+  // thời gian này thì các dòng bên trong sẽ được thực hiện
+  
+  // dòng 6: dòng bên trong thực hiện thêm ngược lớp "hidden" vào Toast
+  // khiến nó biến mất
+  function showToast() {
+    clearTimeout(toastTimer);
+    let toast = document.getElementById("toast");
+    toast.textContent = "Changes saved successfully!";
+    toast.classList.remove("hidden");
+    toastTimer = setTimeout(function () {
+      toast.classList.add("hidden");
+    }, 2500);
+  }
+</script>

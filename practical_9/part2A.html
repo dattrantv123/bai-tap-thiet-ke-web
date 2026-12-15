@@ -1,0 +1,21 @@
+<button onclick="toggleSidebar()">☰ Menu</button>
+<aside id="sidebar" class="sidebar">Home<br>Products<br>Contact</aside>
+<main>Page content</main>
+
+<style>
+    .sidebar { width: 210px; padding: 16px; background: #dbeafe; }
+    .sidebar.collapsed { display: none; }
+    main { padding: 16px; }
+</style>
+
+<script>
+    // function này gọi toggle cho element <aside> ở trên với class là collapsed
+    // toggle hoạt động như sau: nếu như element có sẵn lớp được toggle thì nó sẽ xóa ra
+    // nếu element chưa có lớp được toggle thì nó sẽ thêm vào
+    // mấu chốt ở đây là .sidebar.collapsed thêm vào display:none; tức là ẩn cái menu này đi
+    // khi bấm toggle thì nó sẽ chuyển giữa 2 trạng thái 
+    // display:none; và display: mặc định (thường là block), tạo hiệu ứng đóng mở menu
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("collapsed");
+    }
+</script>

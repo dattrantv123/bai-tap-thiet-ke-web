@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baseball Rankings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            padding: 24px;
+        }
+        #rankingList {
+            max-width: 620px;
+            margin: 20px auto;
+        }
+        .card {
+            background: white;
+            border: 1px solid #d8e0ea;
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .card h3 {
+            margin: 0 0 8px;
+            color: #17436c;
+        }
+        .card p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Single-Season Hit Rankings</h1>
+    <p id="status">Click the button to load data.</p>
+    <button id="loadButton">Load Rankings</button>
+    <div id="rankingList"></div>
+
+    <script>
+        const API_URL = "./beers.json";
+
+        async function loadBaseball() {
+            const status = document.getElementById("status");
+            const rankingList = document.getElementById("rankingList");
+
+            status.textContent = "Loading data...";
+            rankingList.innerHTML = "";
+
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) {
+                    throw new Error("Could not load data");
+                }
+
+                const players = await response.json();
+                console.log("First 5 players:", players.slice(0, 5));
+
+                const cards = players.slice(0, 10).map(function (item) {
+                    return `
+                        <div class="card">
+                            <h3>#${item.id}: ${item.name}</h3>
+                            <p>Price: ${item.price}</p>
+                            <p>Rating: ${item.rating.average} (${item.rating.reviews} reviews)</p>
+                            <img src="${item.image}" alt="${item.name}" width="150">
+                        </div>
+                    `;
+                });
+
+                rankingList.innerHTML = cards.join("");
+                status.textContent = "Showing the first 10 players.";
+            } catch (error) {
+                status.textContent = "Unable to load rankings: " + error.message;
+                console.error("Chi tiết lỗi:", error);
+            }
+        }
+
+        document.getElementById("loadButton").addEventListener("click", loadBaseball);
+    </script>
+</body>
+</html>

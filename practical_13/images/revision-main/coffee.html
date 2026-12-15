@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bean &amp; Brew – Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+  <header id="top">
+    <h1>Bean &amp; Brew</h1>
+    <p id="hours">Open daily 7:00 – 22:00 · 12 Nguyen Trai Street</p>
+  </header>
+
+  <main>
+    <h2>Today’s Menu</h2>
+
+    <div id="menu">
+      <div class="item" data-price="35000" onclick="pick(this)">
+        <img src="images/espresso.png" alt="Espresso in a small white cup">
+        <h3>Espresso</h3>
+        <p>A short, strong shot with a thick golden crema.</p>
+        <p class="price">35.000 đ</p>
+      </div>
+      <div class="item" data-price="45000" onclick="pick(this)">
+        <img src="images/cappuccino.png" alt="Cappuccino with milk foam">
+        <h3>Cappuccino</h3>
+        <p>Espresso topped with steamed milk and a deep layer of foam.</p>
+        <p class="price">45.000 đ</p>
+      </div>
+      <div class="item" data-price="48000" onclick="pick(this)">
+        <img src="images/latte.png" alt="Latte in a wide cup">
+        <h3>Latte</h3>
+        <p>Smooth and milky, with a light touch of espresso.</p>
+        <p class="price">48.000 đ</p>
+      </div>
+      <div class="item" data-price="52000" onclick="pick(this)">
+        <img src="images/cold-brew.png" alt="Cold brew coffee over ice in a glass">
+        <h3>Cold Brew</h3>
+        <p>Steeped for 18 hours in cold water, served over ice.</p>
+        <p class="price">52.000 đ</p>
+      </div>
+      <div class="item" data-price="32000" onclick="pick(this)">
+        <img src="images/iced-milk-coffee.png" alt="Iced milk coffee with a green straw">
+        <h3>Iced Milk Coffee</h3>
+        <p>Strong phin-brewed coffee poured over condensed milk and ice.</p>
+        <p class="price">32.000 đ</p>
+      </div>
+      <div class="item" data-price="58000" onclick="pick(this)">
+        <img src="images/caramel-mocha.png" alt="Salted caramel mocha with caramel topping">
+        <h3>Salted Caramel Mocha</h3>
+        <p>Espresso, chocolate and steamed milk, finished with salted caramel.</p>
+        <p class="price">58.000 đ</p>
+      </div>
+    </div>
+
+    <p id="order">Your order: <strong><span id="total">0</span> đ</strong></p>
+  </main>
+
+  <footer>© Bean &amp; Brew · Practical 13</footer>
+
+
+</body>
+</html>
+
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #FAF6F1; color: #3B2A20; }
+  #top { background: #3B2A20; color: #fff; padding: 24px 40px; }
+  #top h1 { margin: 0; }
+  #hours { margin: 6px 0 0; color: #E0CDB8; }
+  main { padding: 24px 40px; }
+  .item img { 
+    display: block; 
+    margin-bottom: 12px; 
+    border-radius: 6px;
+    max-width: 100%;
+    height: auto; 
+  }
+  .item h3 { margin: 0 0 8px; }
+  .item p { margin: 0 0 8px; font-size: 14px; }
+  .item .price { font-weight: bold; margin-bottom: 0; }
+  #order { margin-top: 24px; font-size: 20px; }
+  footer { background: #3B2A20; color: #E0CDB8; padding: 16px 40px; margin-top: 32px; font-size: 14px; }
+
+  /* Part 1: write your CSS below this line */
+
+  #menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .item {
+    width: calc(100% / 3 - 14px);
+    border: 2px solid #D7C4B0;
+    border-radius: 10px;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  .item:hover {
+    background-color: #FFF3E0;
+    cursor: pointer;
+  }
+
+  .item:active {
+    background-color: #FFE0B2;
+  }
+
+  .border-do {
+    border: 2px solid blue;
+  }
+
+  @media (max-width: 900px) {
+    .item {
+    width: calc(100% / 2 - 10px);
+    }
+  }
+  @media (max-width: 768px) {
+    .item {
+    width: calc(100% / 1 - 10px);
+    }
+  }
+
+</style>
+
+<script>
+  // Part 2: write your JavaScript here
+  let total = 0;
+
+  function pick(elm) {
+
+    elm.classList.toggle("border-do")
+
+    if (elm.dataset.flag === "true") {
+
+      total = Number(total) - Number(elm.dataset.price);
+      elm.dataset.flag = false
+    } else {
+      total = Number(total) + Number(elm.dataset.price);
+      elm.dataset.flag = true
+    }
+
+    document.getElementById("total").textContent = total.toLocaleString("vi")
+  }
+
+
+
+</script>

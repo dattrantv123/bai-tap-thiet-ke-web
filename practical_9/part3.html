@@ -1,0 +1,47 @@
+<input id="messageInput" placeholder="Add an item to the list">
+<button onclick="addNotice()">Add</button>
+<ul id="noticeList"></ul>
+
+<script>
+    // function này chạy khi user bấm Add()
+
+    // dòng 1: tìm element của input (thanh nhập), 
+    // lấy giá trị được nhập bằng value, có gọi thêm trim() để xóa dấu cách thừa
+    // user có thể nhập bị dư dấu cách. vd: " Hello " ← dư 1 dấu ở đầu và cuối
+    // khi xử lý chuỗi, tốt nhất là gọi trim để xóa → "Hello"
+
+    // dòng 2: check xem chuỗi được nhập có trống không
+    // nếu user chưa nhập gì mà bấm Add thì không có gì xảy ra cả (return;)
+
+    // dòng 3,4: lần lượt tạo một element <li> và <span> mới để chuẩn bị
+    // thêm vào trong danh sách trống đã tạo (#noticeList ở trên HTML)
+
+    // dòng 5: lấy nội dung đã nhập ở input, đặt vào trong span vừa tạo
+    // ở đây cộng thêm thứ tự dấu cách để list tạo ra có một khoảng trống
+    // so với button Xóa, đơn thuần là trang trí cho đẹp
+
+    // dòng 6,7,8: tạo một nút có chữ Xóa, sao đó cho nó một event click
+    // event này được liên kết thẳng với element <li> được tạo ở dòng 3
+    // khi bấm vào button Xóa này, thì dòng <li> sẽ bị xóa khỏi document
+
+    // dòng 9, 10: nhét phần span (tức là tên vừa được thêm ở input)
+    // và button Xóa vào trong <li>
+
+    // dòng 11: nhét dòng <li> vào dưới danh sách rỗng <ul> đã có sẵn trên HTML
+    // dòng 12: xóa nội dung trong input, cho phép người dùng nhập sản phẩm tiếp theo
+
+    function addNotice() {
+        let message = document.getElementById("messageInput").value.trim();
+        if (message === "") return;
+        let li = document.createElement("li");
+        let span = document.createElement("span");
+        span.textContent = message + " ";
+        let button = document.createElement("button");
+        button.textContent = "Xóa";
+        button.onclick = function () { li.remove(); };
+        li.appendChild(span);
+        li.appendChild(button);
+        document.getElementById("noticeList").appendChild(li);
+        document.getElementById("messageInput").value = "";
+    }
+</script>

@@ -1,0 +1,136 @@
+<!-- AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA -->
+
+<!-- <button onclick="openPopup()">Show help</button>
+<div id="overlay" class="overlay hidden">
+  <div class="popup">
+    <h3>Help</h3><p>This is a simple modal dialog.</p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div> -->
+
+<!-- ============================================== -->
+
+<!-- Exercise 1: Thay thế cả 2 hàm bằng .toggle -->
+
+<button onclick="togglePopup()">Show help</button>
+<div id="overlay" class="overlay hidden">
+  <div class="popup">
+    <h3>Help</h3><p>This is a simple modal dialog.</p>
+    <button onclick="togglePopup()">Close</button>
+  </div>
+</div>
+
+<!-- ============================================ -->
+
+
+<style>
+.hidden { display: none !important; }
+.overlay { position: fixed; inset: 0; background: #0008;
+  display: flex; justify-content: center; align-items: center; }
+/* .popup {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 8px 30px #0003;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+} */
+
+
+/* Exercise 2: Vì sao hiệu ứng chưa "hoành tráng" và cách nâng cấp */
+
+.popup {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 8px 30px #0003;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: popupOpen 0.35s ease forwards;
+}
+
+@keyframes popupOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* ================================================================ */
+</style>
+
+<script>
+    // thay vì dùng toggle để chuyển qua lại giữa 2 trạng thái
+    // người ta cũng cho phép tách ra riêng thành 2 cách cụ thể
+    // remove: tức là chỉ xóa class nếu nó có, nếu nó ko có thì cũng ko làm gì thêm
+    // add: thêm class nếu chưa có class
+    // tách ra làm hai này cho phép người ta linh hoạt hơn 
+    // trong việc điều khiển hiệu ứng đóng/mở html
+
+
+
+    // function openPopup() {
+    //     document.getElementById("overlay").classList.remove("hidden");
+    // }
+    // function closePopup() {
+    //     document.getElementById("overlay").classList.add("hidden");
+    // }
+
+
+//  AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+//   function togglePopup() {
+//     document.getElementById("overlay").classList.toggle("hidden");
+// }
+
+//   function openPopup() {
+//       togglePopup();
+//   }
+
+//   function closePopup() {
+//       togglePopup();
+//   }
+
+// =============================================
+
+
+
+
+    // Exercise 1: thử thay thế cả 2 function bằng .toggle xem, có thay đổi gì không?
+
+    function togglePopup() {
+      document.getElementById("overlay").classList.toggle("hidden");
+    }
+
+    // ==========================================================================
+
+
+    // Exercise 2: Có vẻ như hiệu ứng đóng mở chưa được hoành tráng lắm
+    // thử thay thế class .popup ở phần CSS bằng cả 2 đoạn này xem:
+    // .popup { 
+    //     background: white; padding: 24px; border-radius: 12px;
+    //     width: 300px; box-shadow: 0 8px 30px #0003; 
+    //     opacity: 0;
+    //     animation: fadeIn 0.5s ease forwards;
+    // }
+    // @keyframes fadeIn {
+    //     from { opacity: 0; }
+    //     to { opacity: 1; }
+    // }
+</script>

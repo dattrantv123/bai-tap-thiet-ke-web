@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile Generator</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Student Profile Generator</h2>
+
+        <label>Student Name:</label>
+        <input type="text" id="studentName">
+
+        <p id="namePreview">Please enter your name: </p>
+
+        <label>Study Program:</label>
+        <select id="program">
+            <option value="Information Technology">
+                Information Technology
+            </option>
+            <option value="Data Science">
+                Data Science
+            </option>
+            <option value="Business Administration">
+                Business Administration
+            </option>
+        </select>
+
+        <button type="button" id="generateButton">
+            Generate Profile
+        </button>
+
+        <button type="button" id="resetButton">
+            Reset Profile
+        </button>
+
+        <div id="profileCard">
+
+        </div>
+
+        <p class="status" id="statusMessage">
+            Status: Waiting for user interaction.
+        </p>
+
+    </div>
+</body>
+</html>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        padding: 30px;
+    }
+
+    .container {
+        width: 450px;
+        margin: auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        box-sizing: border-box;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px;
+        width: 100%;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    #resetButton {
+        background-color: #6c757d;
+    }
+
+    .profile {
+        margin-top: 20px;
+        padding: 15px;
+        border: 2px solid #cccccc;
+        border-radius: 8px;
+        background-color: #ffffff;
+    }
+
+    .status {
+        margin-top: 15px;
+        color: #555555;
+        font-size: 14px;
+    }
+
+    #namePreview {
+        color: blue;
+        text-decoration: underline;
+    }
+</style>
+
+
+<script>
+
+    // Get HTML elements
+
+    const studentName = document.getElementById("studentName");
+      
+    const namePreview = document.getElementById("namePreview");
+
+    const program = document.getElementById("program");
+
+    const generateButton = document.getElementById("generateButton");
+
+    const resetButton = document.getElementById("resetButton")
+
+    const profileCard = document.getElementById("profileCard");
+
+    const statusMessage = document.getElementById("statusMessage");
+
+    // profileContent is render dynamically here
+    const profileContent = `
+        <div class="profile" >
+          <h3>Student Profile</h3>
+
+          <p id="displayName">Name: Not available</p>
+          <p id="displayProgram">Program: Not available</p>
+      </div>
+    `;
+
+    // Hide profile card initially on page load
+    profileCard.innerHTML = "";
+
+    // Helper function for name preview
+    function updateNamePreview() {
+
+        const trimedName = studentName.value.trim();
+
+        if (trimedName === "") {
+            namePreview.textContent = "Please enter your name"
+        }
+        else {
+            namePreview.textContent = "Name preview: " + trimedName;
+        }
+
+    }
+
+
+    // Event 1: Live name preview
+
+    studentName.addEventListener("input", function() {
+
+        updateNamePreview()
+
+    });
+
+
+    // Event 2: Program selection
+
+    program.addEventListener("change", function() {
+
+        statusMessage.innerHTML = "Status: Study program changed.";
+
+    });
+
+
+    // Event 3: Generate profile with validdation
+
+    generateButton.addEventListener("click", function() {
+        const trimedName = studentName.value.trim();
+
+        if (trimedName === "") {
+            alert("Error: Student name is required.");
+            return;
+        }
+
+        if (profileCard.innerHTML === "") {
+            profileCard.innerHTML = profileContent;
+        }
+
+        document.getElementById("displayName").innerHTML = "Name: " + studentName.value;
+
+        document.getElementById("displayProgram").innerHTML = "Program: " + program.value;
+
+        statusMessage.innerHTML = "Status: Profile generated successfully.";
+
+    });
+
+
+    // Event 4: Mouse over button
+
+    generateButton.addEventListener("mouseover", function() {
+
+        generateButton.innerHTML = "PRESS TO SUBMIT";
+
+    });
+
+
+    // Event 5: Mouse leaves button
+
+    generateButton.addEventListener("mouseout", function() {
+
+        generateButton.innerHTML = "Generate Profile";
+
+    });
+
+    // Event 6: Reset profile
+
+    resetButton.addEventListener("click", function() {
+        studentName.value = "";
+
+        updateNamePreview();
+
+        program.value = "Information Technology";
+
+        profileCard.innerHTML = "";
+
+        statusMessage.textContent = "Status: Profile reset successfully.";
+        
+    });
+
+
+</script>

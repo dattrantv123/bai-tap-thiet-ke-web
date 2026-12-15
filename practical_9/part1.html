@@ -1,0 +1,46 @@
+<img id="photo" src="images/1.jpg" alt="Image 1" width="320">
+<p id="caption">Ảnh 1 / 4</p>
+<button onclick="previousPhoto()">Previous</button>
+<button onclick="nextPhoto()">Next</button>
+
+<script>
+    const img_array = ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"];
+    let currentIndex = 0;
+
+    function showPhoto() {
+        document.getElementById("photo").src = "images/" + img_array[currentIndex];
+        document.getElementById("photo").alt = "Ảnh số " + (currentIndex + 1);
+        document.getElementById("caption").textContent =
+            "Ảnh " + (currentIndex + 1) + " / " + img_array.length;
+    }
+
+    function nextPhoto() {
+        currentIndex++;
+        if (currentIndex >= img_array.length) {
+            currentIndex = 0;
+        }
+        showPhoto();
+    }
+
+    function previousPhoto() {
+        currentIndex--;
+        if (currentIndex < 0) {
+            currentIndex = img_array.length - 1;
+        }
+        showPhoto();
+    }
+
+    // Cập nhật đúng tổng số ảnh ngay khi mở trang
+    showPhoto();
+
+    // những điểm có thể cải thiện:
+    // 1. tạo một array để lưu tên của các ảnh, 
+    // điều này giúp không cần phải đặt tên ảnh thành 1,2,3,4
+    // vd: let img_array = ["anh1.jpg", "img2.jpg", "img3.jpg"]
+    // 
+    // 2. thay vì đặt số cứng là 4, chúng ta có thể dùng img_array.length
+    // để lấy được chính xác số lượng ảnh, vậy thì code có thể chạy dù 
+    // có bao nhiêu ảnh đi nữa
+    //
+    // 3. thử thêm một tấm ảnh tùy ý thích của em, xem mọi thứ có hoạt động không
+</script>

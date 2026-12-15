@@ -1,0 +1,69 @@
+<div class="track"><div id="progress"></div></div>
+<p id="progressText">0%</p>
+<button onclick="startLoading()">Load data</button>
+<button onclick="resetLoading()">Reset data</button>
+
+<style>
+  .track { width: 300px; height: 18px; background: #e5e7eb; }
+  #progress { width: 0%; height: 100%; background: #16a34a; }
+</style>
+
+<script>
+  // bắt đầu bằng việc tạo một timer,cần thiết để giả lập chu kỳ thời gian
+  // nếu không thì code chạy cái vèo là xong
+  // chu kỳ tức là JS sẽ thực hiện một tác vụ nào đó sau mỗi một khoảng thời gian 
+  // trong Javascript, người ta tương tác với chu kỳ bằng 2 function:
+  // clearInterval() dùng để dừng chu kỳ, đừng làm gì nữa
+  // setInterval() dùng để đặt chu kỳ
+  let timer;
+
+  // dòng 1: gọi clearInterval() để dừng chu kỳ của chúng ta
+  // một thói quen tốt là hãy học tư duy reset biến (nếu cần) trước khi chạy
+
+  // dòng 2: cũng là reset biến, percent là phần trăm chạy được, về 0
+  
+  // dòng 3: đây là lúc ma thuật diễn ra, chúng ta giả lập việc chạy loading bar
+  // bằng cách sử dụng 2 cột div đè lên nhau, cột div thứ nhất có nền màu xám
+  // và độ dài cố định, cột div thứ hai sẽ là phần "progress" chạy
+  // có màu xanh lá (có thể đổi màu tùy thích), cột này sẽ mặc định width = 0%
+  // sau mỗi lần cặp nhật, chúng ta sẽ tăng độ dài cho cột progress xanh này
+  // bằng cách tăng width, thì nó sẽ tạo hiệu ứng loading
+
+  // dòng 4: hiển thị phần chữ phần trăm là 0%
+
+  // dòng 5: chúng ta bắt đầu gọi chu kỳ bằng setInterval
+  // chu kỳ của chúng ta nhận vào 2 biến:
+  // biến 1 là function, function này sẽ được thực hiện mỗi khi chu kỳ chạy hết
+  // biến 2 là thời gian (số 200 nằm ở dòng gần cuối), ở đây là 200ms (mili giấy)
+  // dòng này đang setting việc thực hiện cập nhật số % mỗi 200ms
+
+  // dòng 6,7,8,9: cụ thể, mỗi 200ms sẽ làm những việc sau:
+  // tăng phần trăm hiện tại lên 10
+  // cập nhật độ dài thanh xanh lá, để nó chạy dài ra
+  // cập nhật phần hiển thị thành số phần trăm hiện tại
+  // nếu số phần trăm đã đạt 100%, gọi dừng chu kỳ bằng clearInterval()
+  // để tránh việc nó chạy lên đến 110%
+
+  function startLoading() {
+    clearInterval(timer);
+    let percent = 0;
+    document.getElementById("progress").style.width = "0%";
+    document.getElementById("progressText").textContent = "0%";
+    timer = setInterval(function () {
+      percent += 10;
+      document.getElementById("progress").style.width = percent + "%";
+      document.getElementById("progressText").textContent = percent + "%";
+      if (percent >= 100) clearInterval(timer);
+    }, 200);
+  }
+
+  function resetLoading() {
+    clearInterval(timer);
+    percent = 0;
+    document.getElementById("progress").style.width = "0%";
+    document.getElementById("progressText").textContent = "0%";
+  }
+
+  // Exercise 1: Tạo một nút "Reset data", khi bấm vào thì đặt lại thanh
+  // loading về 0%
+</script>

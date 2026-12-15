@@ -1,0 +1,61 @@
+<body>
+    <h2>Frequently Asked Questions</h2>
+    <div class="accordion">
+        <div class="question" onclick="toggleAnswer('answer1')">
+            What is HTML? ▼
+        </div>
+        <div class="answer" id="answer1">
+            HTML is used to create the structure of web pages.
+        </div>
+
+        <div class="question" onclick="toggleAnswer('answer2')">
+            What is CSS? ▼
+        </div>
+        <div class="answer" id="answer2">
+            CSS is used to style web pages.
+        </div>
+    </div>
+</body>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    padding: 40px;
+}
+
+.accordion {
+    width: 450px;
+    margin: auto;
+}
+
+.question {
+    background-color: #2563eb;
+    color: white;
+    padding: 15px;
+    margin-top: 8px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.answer {
+    display: none;
+    background-color: white;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.answer.show {
+    display: block;
+}
+</style>
+
+<script>
+    // phần này tương tự với popup, tự đọc và hiểu nhé!
+    function toggleAnswer(id) {
+        let answer = document.getElementById(id);
+        answer.classList.toggle("show");
+    }
+
+</script>
